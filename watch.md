@@ -52,6 +52,8 @@ Cette expression doit être écrite dans un langage semblable à [Lisp](https://
     *    `NOT` renvoie « faux » si son (seul !) argument est « vrai », et inversement ;
     *    `IF` est une autre façon d'écrire les conditions, c'est-à-dire `(IF a b c)` au lieu de `(OR (AND a b) (AND (NOT a) c))` ;
 
+Lors de l'appel à !watch, VikiLinkBot englobe `<conditions>` dans un `(AND ... )`, ce qui permet d'écrire `user:Rififi minor:#f` au lieu du peut-être moins intuitif `(AND user:Rififi minor:#f)`.
+
 ## Exemples
 -   `!watch Tout             #vikidia-rc-json #t`
 
