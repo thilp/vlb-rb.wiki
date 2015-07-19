@@ -2,11 +2,13 @@
 
 ## Usage
 
-`!watch <description> <source> <conditions>`
+`!watch <description> <conditions> [<format>]`
 
 ### description
 
-Un mot, ou un groupe de mots entouré par des guillemets. Utilisé lors des notifications et pour supprimer le watcher (avec `!unwatch <description>` — voir [unwatch](unwatch)).
+Un mot, ou un groupe de mots entouré par des guillemets. Utilisé lors des notifications et pour supprimer le watcher (avec `!unwatch <description>+` — voir [unwatch](unwatch)).
+
+_A word or a double-quote-delimited group of words. Displayed in notifications and required for removing the watcher (see [unwatch](unwatch))._
 
 ### source
 
