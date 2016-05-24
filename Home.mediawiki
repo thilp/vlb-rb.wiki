@@ -1,0 +1,10 @@
+VikiLinkBot (abbreviated to “vlb”) is a bot, i.e. a program that provides [https://www.vikidia.org Vikidia]-related information to its users. It has two ways to do so:
+
+* '''Interactively''', i.e. it can answer specific [[shell|queries]] from [[user|users]].
+* '''Spontaneously''', i.e. it can provide new data as soon at it is available.
+
+vlb's output format is [[YFI|regular and specified]].
+
+== Helping ==
+
+You are welcome to help improving vlb by filling [https://github.com/thilp/vlb-rb/issues issues] and submitting [https://github.com/thilp/vlb-rb/pulls pull requests]!
