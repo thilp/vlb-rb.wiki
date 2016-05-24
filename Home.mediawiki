@@ -5,6 +5,8 @@ VikiLinkBot (abbreviated to “vlb”) is a bot, i.e. a program that provides [h
 
 vlb's output format is [[YFI|regular and specified]].
 
+;Warning: This documentation only covers '''version 3''' and later.
+
 == Helping ==
 
 You are welcome to help improving vlb by filling [https://github.com/thilp/vlb-rb/issues issues] and submitting [https://github.com/thilp/vlb-rb/pulls pull requests]!
