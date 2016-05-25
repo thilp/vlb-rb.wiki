@@ -165,3 +165,5 @@ Similarly to [http://www.yaml.org/spec/1.2/spec.html#id2761292 YAML's tags], YFI
 - !base64 !greeting aGVsbG8K
 - !article { name: Sergei Rachmaninov, size: !Kb 40 }
 </pre>
+
+There is no other constraints on tags, but applications that output YFI-formatted data should offer a way for users to discover the meaning of any tag they use.
