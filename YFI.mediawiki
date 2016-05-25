@@ -133,6 +133,14 @@ number of categories: 7
 
 == Comments ==
 
+Any character found between parentheses <tt>(</tt> and <tt>)</tt> must be ignored by YFI processors. This is useful for providing information to humans without altering the underlying YFI structure.
+
+Examples:
+<pre>
+(2 minutes ago) status: ko (7 of 8 services down)
+(VSC) ok
+</pre>
+
 == Aliases ==
 
 == Types ==
