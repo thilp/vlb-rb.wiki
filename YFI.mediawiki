@@ -2,6 +2,7 @@
 
 This format focuses (in decreasing order of priority) on:
 # Being '''human-readable'''.
+# Easily expressing '''equivalence''' between two notions.
 # Easily expressing the following [http://www.json.org JSON concepts]:
 #* '''lists''';
 #* '''objects'''.
