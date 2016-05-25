@@ -12,6 +12,10 @@ This format focuses (in decreasing order of priority) on:
 #* '''[http://www.yaml.org/spec/1.2/spec.html#id2765878 anchors]''' and [http://www.yaml.org/spec/1.2/spec.html#id2786196 aliases];
 #* '''[http://www.yaml.org/spec/1.2/spec.html#id2764295 tags]'''.
 
+== Encoding and preprocessing ==
+
+YFI-formatted data must be encoded in UTF-8. Depending on the medium (IRC, shell, etc.), it ''may'' be “decorated” using color codes which must be removed before interpreting the format.
+
 == Concepts ==
 
 === Containers ===
@@ -41,7 +45,7 @@ The context of a value ''X'' in a container ''Y'' is determined as follow:
 ** if ''X'' is a scalar, its context is ''relaxed'';
 ** otherwise, ''X''’s context is ''canonical''.
 
-In other words, YFI allows for the YAML-like, “multi-line” format for top-level values, but enforces an always stricter format for values deeply contained inside other values.
+In other words, YFI allows for the YAML-like, “multi-line” format for top-level values, but enforces an “everything on the same line” format for nested values. This avoids using as many lines as YAML, because on IRC, lines are a scare resource that must not be wasted. Having both a ''relaxed'' and a ''canonical'' format allows to stay unambiguous while still avoiding the verbosity of JSON.
 
 == Scalar values ==
 
@@ -55,7 +59,8 @@ All scalar values share both the same purpose and the same representation in YFI
 
 === Exceptions to the JSON format for scalars ===
 
-* Strings don't need to be quoted if they don't contain characters that are special in YFI (delimiters, newlines, commas, quotes and aliaser/dereferencer, equality signs).
+* In a ''relaxed'' context, strings don't need to be quoted if they don't contain characters that are special in YFI (delimiters, newlines, commas, colons, quotes and aliaser/dereferencer) and are not composed of a single reserved word for ''null'', ''number'' or ''boolean'' values.
+* Boolean values (<tt>true</tt> and <tt>false</tt> in JSON/YAML) may also be represented by <tt>ok</tt>/<tt>ko</tt>.
 
 === References ===
 
