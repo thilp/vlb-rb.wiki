@@ -8,9 +8,9 @@ This format focuses (in decreasing order of priority) on:
 #* '''objects'''.
 # Being syntactically similar to YAML but using the '''minimal number of lines'''.
 # Easily expressing the following YAML concepts:
-#* '''[http://www.yaml.org/spec/1.2/spec.html#id2780069 comments]''';
-#* '''[http://www.yaml.org/spec/1.2/spec.html#id2765878 anchors]''' and [http://www.yaml.org/spec/1.2/spec.html#id2786196 aliases];
-#* '''[http://www.yaml.org/spec/1.2/spec.html#id2764295 tags]'''.
+#* [http://www.yaml.org/spec/1.2/spec.html#id2780069 '''comments'''];
+#* [http://www.yaml.org/spec/1.2/spec.html#id2760395 '''anchors''' and '''aliases'''];
+#* [http://www.yaml.org/spec/1.2/spec.html#id2761292 '''tags'''].
 
 == Encoding and preprocessing ==
 
@@ -158,4 +158,10 @@ An alias provides a name for a value, so that this value can be [[YFI#References
 
 Note that only values can be aliased: non-value concepts, such as comments or aliases themselves, cannot be aliased.
 
-== Types ==
+== Tags ==
+
+Similarly to [http://www.yaml.org/spec/1.2/spec.html#id2761292 YAML's tags], YFI supports a way to attach metadata to any value by adding <tt>!</tt>-prefixed strings (with the same available characters than [[YFI#Aliases|alias names]]) before it:
+<pre>
+- !base64 !greeting aGVsbG8K
+- !article { name: Sergei Rachmaninov, size: !Kb 40 }
+</pre>
