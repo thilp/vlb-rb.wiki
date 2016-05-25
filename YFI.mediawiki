@@ -11,3 +11,27 @@ This format focuses (in decreasing order of priority) on:
 #* '''[http://www.yaml.org/spec/1.2/spec.html#id2780069 comments]''';
 #* '''[http://www.yaml.org/spec/1.2/spec.html#id2765878 anchors]''';
 #* '''[http://www.yaml.org/spec/1.2/spec.html#id2764295 tags]'''.
+
+== Concepts ==
+
+=== Scalar ===
+
+A scalar represent atomic data, i.e. data that is not composed of other (smaller) parts. A scalar value is either of:
+* a ''null'';
+* a ''number'';
+* a ''boolean'';
+* a ''string''.
+
+All scalar values share both the same purpose and the same representation in YFI and in JSON, so please see http://json.org for their specification.
+
+=== List ===
+
+=== Object ===
+
+=== Comment ===
+
+=== Reference ===
+
+=== Type ===
+
+== Top-level values ==
