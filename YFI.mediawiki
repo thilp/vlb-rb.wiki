@@ -1,4 +1,4 @@
-'''“YAML for IRC”''' (a.k.a. '''YFI''') is the format used by [[Home|VikiLinkBot]] to output any kind of data. For instance, vlb answers to user queries ''via'' YFI.
+'''“YAML for IRC”''' (a.k.a. '''YFI''') is the format used by [[Home|VikiLinkBot]] to output any kind of data. For instance, vlb answers to user queries using YFI.
 
 This format focuses (in decreasing order of priority) on:
 # Being '''human-readable'''.
