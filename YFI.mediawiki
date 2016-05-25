@@ -9,7 +9,7 @@ This format focuses (in decreasing order of priority) on:
 # Being syntactically similar to YAML but using the '''minimal number of lines'''.
 # Easily expressing the following YAML concepts:
 #* '''[http://www.yaml.org/spec/1.2/spec.html#id2780069 comments]''';
-#* '''[http://www.yaml.org/spec/1.2/spec.html#id2765878 anchors]''';
+#* '''[http://www.yaml.org/spec/1.2/spec.html#id2765878 anchors]''' and [http://www.yaml.org/spec/1.2/spec.html#id2786196 aliases];
 #* '''[http://www.yaml.org/spec/1.2/spec.html#id2764295 tags]'''.
 
 == Concepts ==
@@ -22,9 +22,29 @@ A scalar represent atomic data, i.e. data that is not composed of other (smaller
 * a ''boolean'';
 * a ''string''.
 
-All scalar values share both the same purpose and the same representation in YFI and in JSON, so please see http://json.org for their specification.
+All scalar values share both the same purpose and the same representation in YFI and in JSON (except when specified otherwise below), so please see http://json.org for their specification.
+
+==== Exceptions to the JSON format for scalars ====
+
+* Strings don't need to be quoted if they don't contain characters that are special in YFI (delimiters, newlines, commas, quotes and aliaser/dereferencer).
 
 === List ===
+
+A list is an ordered collection arbitrarily composed of values (scalars, lists, objects) or references.
+
+Like in JSON, a list is canonically represented as a comma-separated sequence of values, enclosed by square brackets:
+
+```
+[ this, "is", 1, [l,i,s,t] ]
+```
+
+Whitespace is insignificant around the square brackets and the comma.
+
+When a list is the top-level value, its enclosing square brackets can be left out:
+
+```
+this, "is", 1, [l,i,s,t]
+```
 
 === Object ===
 
