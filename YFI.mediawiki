@@ -64,7 +64,7 @@ All scalar values share both the same purpose and the same representation (in an
 
 === Exceptions to the JSON format for scalars ===
 
-* In a ''relaxed'' context, strings don't need to be quoted if they don't contain characters that are special in YFI (delimiters <tt>[]{}()"</tt>, newlines, commas <tt>,</tt>, colons <tt>:</tt> and aliaser/dereferencer <tt>&*</tt>) and are not composed of a single reserved word for ''null'', ''number'' or ''boolean'' values.
+* In a ''relaxed'' context, strings don't need to be quoted if they don't contain characters that are special in YFI (delimiters <tt>[]{}()"</tt>, newlines, commas <tt>,</tt>, colons <tt>:</tt>, as well as <tt>&</tt>, <tt>*</tt> and <tt>!</tt> immediately followed by an alphanumerical character, a <tt>-</tt>, or a <tt>_</tt>) and are not composed of a single reserved word for ''null'', ''number'' or ''boolean'' values.
 * Boolean values (<tt>true</tt> and <tt>false</tt> in JSON/YAML) may also be represented by <tt>ok</tt>/<tt>ko</tt>. These may be colored for increased readability, so be sure to clear all color codes before processing YFI-encoded data with a program.
 
 === References ===
