@@ -156,7 +156,7 @@ Note that comments can be nested:
 
 == Aliases ==
 
-An alias provides a name for a value, so that this value can be [[YFI#References|referenced]]. Aliases take the form of a name (composed of characters among <tt>A</tt> to <tt>Z</tt>, <tt>a</tt> to <tt>z</tt>, and both <tt>-</tt> and <tt>_</tt>) preceded by an ampersand <tt>&</tt>, and they directly precede the value they apply to (disregarding contexts):
+An alias provides a name for a value, so that this value can be [[YFI#References|referenced]]. Aliases take the form of a name (composed of characters among <tt>A</tt> to <tt>Z</tt>, <tt>a</tt> to <tt>z</tt>, <tt>0</tt> to <tt>9</tt>, and both <tt>-</tt> and <tt>_</tt>) preceded by an ampersand <tt>&</tt>, and they directly precede the value they apply to (disregarding contexts):
 <pre>
 &one 1, &my_list [hello, *one]
 </pre>
