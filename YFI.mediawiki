@@ -26,27 +26,61 @@ All scalar values share both the same purpose and the same representation in YFI
 
 ==== Exceptions to the JSON format for scalars ====
 
-* Strings don't need to be quoted if they don't contain characters that are special in YFI (delimiters, newlines, commas, quotes and aliaser/dereferencer).
+* Strings don't need to be quoted if they don't contain characters that are special in YFI (delimiters, newlines, commas, quotes and aliaser/dereferencer, equality signs).
 
 === List ===
 
-A list is an ordered collection arbitrarily composed of values (scalars, lists, objects) or references.
+A list is an '''ordered''' collection arbitrarily composed of values (scalars, lists, objects) or references.
+This is the same concept as in both JSON and YAML.
 
-Like in JSON, a list is canonically represented as a comma-separated sequence of values, enclosed by square brackets:
-
-```
+As in JSON, a list is canonically represented as a comma-separated sequence of values, enclosed by square brackets:
+<pre>
 [ this, "is", 1, [l,i,s,t] ]
-```
+</pre>
 
 Whitespace is insignificant around the square brackets and the comma.
 
 When a list is the top-level value, its enclosing square brackets can be left out:
-
-```
+<pre>
 this, "is", 1, [l,i,s,t]
-```
+</pre>
+
+As in YAML, lists composed of complex values can be represented using multiple lines for improved readability:
+<pre>
+- this
+- "is"
+- 1
+- [l,i,s,t]
+</pre>
+
+Note that the “multiple lines”-form of list consider each of its item as a top-level value, so the previous example could also be written:
+<pre>
+- this
+- "is"
+- 1
+- l, i, s, t
+</pre>
 
 === Object ===
+
+An object is an '''unordered''' collection composed of key/value pairs, where ''key'' is a scalar (usually a string) and ''value'' is any YFI value. This is the same concept as in both JSON and YAML, with the exception that in JSON keys must be strings.
+
+Like in JSON, an object is canonically represented as a comma-separated list of pairs (where a pair is represented as the key followed by a colon <tt>:</tt> followed by the value), enclosed by curly brackets:
+<pre>
+{ k: v, 2 : "hello" }
+</pre>
+
+Whitespace is insignificant around the curly brackets, the comma and the colon.
+
+When an object is the top-level value, its enclosing curly brackets can be left out:
+<pre>
+k: v, 2 : "hello"
+</pre>
+
+This provides with an intuitive syntax for expressing the equivalence of two notions, since we can represent the top-level, single-field object <tt>{"number of categories": 7}</tt> as:
+<pre>
+number of categories: 7
+</pre>
 
 === Comment ===
 
