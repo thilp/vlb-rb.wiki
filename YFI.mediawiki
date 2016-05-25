@@ -14,7 +14,9 @@ This format focuses (in decreasing order of priority) on:
 
 == Encoding and preprocessing ==
 
-YFI-formatted data must be encoded in UTF-8 without [https://en.wikipedia.org/wiki/Byte_order_mark BOM]. Depending on the medium (IRC, shell, etc.), it ''may'' be “decorated” using color codes which must be removed before interpreting the format.
+* YFI-formatted data must be encoded in UTF-8 without [https://en.wikipedia.org/wiki/Byte_order_mark BOM].
+* Depending on the medium (IRC, HTML, shell, etc.), it ''may'' be “decorated” using color codes which must be removed before interpreting the format.
+* Several IRC servers will cut into smaller chunks a message longer than an arbitrary limit. To decrease the probability of an ambiguity arising from this, bots that use YFI ''may'' cut their messages themselves and insert <tt> ...</tt> and <tt>... </tt> around each cut to indicate that the message is continued.
 
 == Concepts ==
 
@@ -29,7 +31,7 @@ the container of the value <tt>1</tt> (as well as of the value <tt>2</tt>) is th
 === Contexts ===
 
 Any value represented in YFI has a ''context'' that defines how “freely” we can represent that value. There are 3 possible contexts:
-* '''''canonical''''': a completely unambiguous, JSON-like representation. Example: <pre>["a b c", "hello, world", 1]</pre>
+* '''''canonical''''': a completely unambiguous, JSON-like representation '''without newlines'''. Example: <pre>["a b c", "hello, world", 1]</pre>
 * '''''relaxed''''': the ''canonical'' representation, but strings may have no quotes if they don't contain “special” characters, and lists and objects may have no <tt>[...]</tt>/<tt>{...}</tt> delimiters. Example: <pre>a b c, "hello, world", 1</pre>
 * '''''top-level''''': a YAML-like representation which takes advantage of newlines to avoid using both delimiters and commas. Example:
 <pre>
@@ -45,7 +47,10 @@ The context of a value ''X'' in a container ''Y'' is determined as follow:
 ** if ''X'' is a scalar, its context is ''relaxed'';
 ** otherwise, ''X''’s context is ''canonical''.
 
-In other words, YFI allows for the YAML-like, “multi-line” format for top-level values, but enforces an “everything on the same line” format for nested values. This avoids using as many lines as YAML, since on IRC, lines are a scare resource that must not be wasted. Being able to switch between a ''relaxed'' and a ''canonical'' format allows to stay unambiguous while still avoiding the verbosity of JSON.
+In other words:
+* YFI allows for the YAML-like, “multi-line” format for top-level values, but enforces an “everything on the same line” format for nested values. This avoids using as many lines as YAML, since on IRC, lines are a scare resource that must not be wasted.
+* Being able to switch between a ''relaxed'' and a ''canonical'' format allows to stay unambiguous while still avoiding the verbosity of JSON.
+* Restricting the “multi-line” format to top-level values only allows to evacuate the complications and waste of space of YAML's indentation-based logic.
 
 == Scalar values ==
 
@@ -55,12 +60,12 @@ A scalar represent atomic data, i.e. data that is not composed of other (smaller
 * a ''boolean'';
 * a ''string''.
 
-All scalar values share both the same purpose and the same representation in YFI and in JSON (except when specified otherwise below), so please see http://json.org for their specification.
+All scalar values share both the same purpose and the same representation (in any context) in YFI and in JSON (except when specified otherwise below), so please see http://json.org for their specification.
 
 === Exceptions to the JSON format for scalars ===
 
-* In a ''relaxed'' context, strings don't need to be quoted if they don't contain characters that are special in YFI (delimiters, newlines, commas, colons, quotes and aliaser/dereferencer) and are not composed of a single reserved word for ''null'', ''number'' or ''boolean'' values.
-* Boolean values (<tt>true</tt> and <tt>false</tt> in JSON/YAML) may also be represented by <tt>ok</tt>/<tt>ko</tt>.
+* In a ''relaxed'' context, strings don't need to be quoted if they don't contain characters that are special in YFI (delimiters <tt>[]{}()"</tt>, newlines, commas <tt>,</tt>, colons <tt>:</tt> and aliaser/dereferencer <tt>&*</tt>) and are not composed of a single reserved word for ''null'', ''number'' or ''boolean'' values.
+* Boolean values (<tt>true</tt> and <tt>false</tt> in JSON/YAML) may also be represented by <tt>ok</tt>/<tt>ko</tt>. These may be colored for increased readability, so be sure to clear all color codes before processing YFI-encoded data with a program.
 
 === References ===
 
@@ -78,20 +83,21 @@ As in JSON, a list is canonically represented as a comma-separated sequence of v
 
 Whitespace is insignificant around the square brackets and the comma.
 
-When a list is the top-level value, its enclosing square brackets can be left out:
+When a list is in the ''relaxed'' context, its enclosing square brackets can be left out:
 <pre>
 this, "is", 1, [l,i,s,t]
 </pre>
 
-As in YAML, lists composed of complex values can be represented using multiple lines for improved readability:
+In the ''top-level'' context, as in YAML, lists composed of complex values can be represented using multiple lines for improved readability:
 <pre>
 - this
 - "is"
 - 1
 - [l,i,s,t]
 </pre>
+Lists composed of ''scalars only'' '''should not''' use this “multiple lines” form, as it is unnecessarily newline-consuming.
 
-Note that the “multiple lines”-form of list consider each of its item as a top-level value, so the previous example could also be written:
+Note that the “multiple lines” form of list gives each of its item a ''relaxed'' context, so the previous example could also be written:
 <pre>
 - this
 - "is"
@@ -99,22 +105,25 @@ Note that the “multiple lines”-form of list consider each of its item as a t
 - l, i, s, t
 </pre>
 
-However, it is not possible to use this “multiple lines”-form for lists contained in a list.
-
 === Objects ===
 
-An object is an '''unordered''' collection composed of key/value pairs, where ''key'' is a scalar (usually a string) and ''value'' is any YFI value. This is the same concept as in both JSON and YAML, with the exception that in JSON keys must be strings.
+An object is an '''unordered''' collection composed of key/value pairs, where ''key'' is a scalar (usually a string) and ''value'' is any YFI value. This is the same concept as in both JSON and YAML, with the exception that, in JSON, keys must be strings.
 
-Like in JSON, an object is canonically represented as a comma-separated list of pairs (where a pair is represented as the key followed by a colon <tt>:</tt> followed by the value), enclosed by curly brackets:
+As in JSON, an object is canonically represented as a comma-separated list of pairs (where a pair is represented as the key followed by a colon <tt>:</tt> followed by the value), enclosed by curly brackets:
 <pre>
 { k: v, 2 : "hello" }
 </pre>
 
 Whitespace is insignificant around the curly brackets, the comma and the colon.
 
-When an object is the top-level value, its enclosing curly brackets can be left out:
+When an object has the ''relaxed'' context, its enclosing curly brackets can be left out:
 <pre>
 k: v, 2 : "hello"
+</pre>
+When an object has the ''top-level'' context, its commas can be replaced with newlines:
+<pre>
+k: v
+2 : "hello"
 </pre>
 
 This provides with an intuitive syntax for expressing the equivalence of two notions, since we can represent the top-level, single-field object <tt>{"number of categories": 7}</tt> as:
