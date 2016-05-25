@@ -15,7 +15,7 @@ This format focuses (in decreasing order of priority) on:
 == Encoding and preprocessing ==
 
 * YFI-formatted data must be encoded in UTF-8 without [https://en.wikipedia.org/wiki/Byte_order_mark BOM].
-* Depending on the medium (IRC, HTML, shell, etc.), it ''may'' be “decorated” using color codes which must be removed before interpreting the format.
+* Depending on the medium (IRC, HTML, shell, etc.), it ''may'' be “decorated” using, for instance, color codes. These decorations must be removed before interpreting the data.
 * Several IRC servers will cut into smaller chunks a message longer than an arbitrary limit. To decrease the probability of an ambiguity arising from this, bots that use YFI ''may'' cut their messages themselves and insert <tt> ...</tt> and <tt>... </tt> around each cut to indicate that the message is continued.
 
 == Concepts ==
