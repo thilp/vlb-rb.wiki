@@ -105,7 +105,7 @@ In the ''top-level'' context, as in YAML, lists composed of complex values can b
 </pre>
 Lists composed of ''scalars only'' '''should not''' use this “multiple lines” form, as it is unnecessarily newline-consuming.
 
-Note that the “multiple lines” form of list gives each of its item a ''relaxed'' context, so the previous example could also be written:
+Note that the “multiple lines” format gives each of a list's items a ''relaxed'' context, so the previous example could also be written:
 <pre>
 - this
 - "is"
