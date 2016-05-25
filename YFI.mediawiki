@@ -14,7 +14,7 @@ This format focuses (in decreasing order of priority) on:
 
 == Encoding and preprocessing ==
 
-YFI-formatted data must be encoded in UTF-8. Depending on the medium (IRC, shell, etc.), it ''may'' be “decorated” using color codes which must be removed before interpreting the format.
+YFI-formatted data must be encoded in UTF-8 without [https://en.wikipedia.org/wiki/Byte_order_mark BOM]. Depending on the medium (IRC, shell, etc.), it ''may'' be “decorated” using color codes which must be removed before interpreting the format.
 
 == Concepts ==
 
