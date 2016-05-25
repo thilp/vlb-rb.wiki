@@ -45,7 +45,7 @@ The context of a value ''X'' in a container ''Y'' is determined as follow:
 ** if ''X'' is a scalar, its context is ''relaxed'';
 ** otherwise, ''X''’s context is ''canonical''.
 
-In other words, YFI allows for the YAML-like, “multi-line” format for top-level values, but enforces an “everything on the same line” format for nested values. This avoids using as many lines as YAML, because on IRC, lines are a scare resource that must not be wasted. Having both a ''relaxed'' and a ''canonical'' format allows to stay unambiguous while still avoiding the verbosity of JSON.
+In other words, YFI allows for the YAML-like, “multi-line” format for top-level values, but enforces an “everything on the same line” format for nested values. This avoids using as many lines as YAML, since on IRC, lines are a scare resource that must not be wasted. Being able to switch between a ''relaxed'' and a ''canonical'' format allows to stay unambiguous while still avoiding the verbosity of JSON.
 
 == Scalar values ==
 
