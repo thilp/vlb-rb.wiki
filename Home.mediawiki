@@ -1,4 +1,4 @@
-VikiLinkBot (abbreviated to “vlb”) is a bot, i.e. a program that provides [https://www.vikidia.org Vikidia]-related information to its users. It has two ways to do so:
+VikiLinkBot (often abbreviated to “vlb”) is a bot, i.e. a program that provides [https://www.vikidia.org Vikidia]-related information to its users. It has two ways to do so:
 
 * '''Interactively''', i.e. it can answer specific [[shell|queries]] from [[user|users]].
 * '''Spontaneously''', i.e. it can provide new data as soon at it is available.
