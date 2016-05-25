@@ -69,6 +69,14 @@ All scalar values share both the same purpose and the same representation (in an
 
 === References ===
 
+References offer a way to avoid duplicating data and to support recursion. They are used in the same way than any other value but instead of representing data, they represent ''another value'', much like pointers or references in programming languages, and exactly as [http://www.yaml.org/spec/1.2/spec.html#id2765878 anchors] in YAML.
+
+A reference is represented as the name of an [[YFI#Aliases|alias]] preceded with an asterisk <tt>*</tt>:
+<pre>
+some list: &my-list [a, b, c]
+the same list: *my-list
+</pre>
+
 == Complex values ==
 
 === Lists ===
@@ -142,5 +150,12 @@ Examples:
 </pre>
 
 == Aliases ==
+
+An alias provides a name for a value, so that this value can be [[YFI#References|referenced]]. Aliases take the form of a name (composed of characters among <tt>A</tt> to <tt>Z</tt>, <tt>a</tt> to <tt>z</tt>, and both <tt>-</tt> and <tt>_</tt>) preceded by an ampersand <tt>&</tt>, and they directly precede the value they apply to (disregarding contexts):
+<pre>
+&one 1, &my_list [hello, *one]
+</pre>
+
+Note that only values can be aliased: non-value concepts, such as comments or aliases themselves, cannot be aliased.
 
 == Types ==
