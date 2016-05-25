@@ -14,15 +14,15 @@ This format focuses (in decreasing order of priority) on:
 
 == Concepts ==
 
-=== Containers ===
+=== Container ===
 
 The container of a value is the list or object which contains it. For instance, in the following YFI expression:
 <pre>
 [1, 2]
 </pre>
-the container of the value <tt>1</tt> (as well as the value <tt>2</tt>) is the top-level list <tt>[ ... ]</tt>.
+the container of the value <tt>1</tt> (as well as of the value <tt>2</tt>) is the top-level list, <tt>[ ... ]</tt>.
 
-=== Contexts ===
+=== Context ===
 
 Any value represented in YFI has a ''context'' that defines how “freely” we can represent that value. There are 3 possible contexts:
 * '''''canonical''''': a completely unambiguous, JSON-like representation. Example: <pre>["a b c", "hello, world", 1]</pre>
@@ -55,11 +55,11 @@ All scalar values share both the same purpose and the same representation in YFI
 
 * Strings don't need to be quoted if they don't contain characters that are special in YFI (delimiters, newlines, commas, quotes and aliaser/dereferencer, equality signs).
 
-=== References ===
+=== Reference ===
 
 == Complex values ==
 
-=== Lists ===
+=== List ===
 
 A list is an '''ordered''' collection arbitrarily composed of values (scalars, lists, objects) or references.
 This is the same concept as in both JSON and YAML.
@@ -94,7 +94,7 @@ Note that the “multiple lines”-form of list consider each of its item as a t
 
 However, it is not possible to use this “multiple lines”-form for lists contained in a list.
 
-=== Objects ===
+=== Object ===
 
 An object is an '''unordered''' collection composed of key/value pairs, where ''key'' is a scalar (usually a string) and ''value'' is any YFI value. This is the same concept as in both JSON and YAML, with the exception that in JSON keys must be strings.
 
