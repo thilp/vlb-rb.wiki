@@ -36,7 +36,7 @@ Any value represented in YFI has a ''context'' that defines how “freely” we 
 * '''''top-level''''': a YAML-like representation which takes advantage of newlines to avoid using both delimiters and commas. Example:
 <pre>
 - a b c
-- "hello, you"
+- "hello, world"
 - 1
 </pre>
 
