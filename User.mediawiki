@@ -1,3 +1,3 @@
-For [[Home|VikiLinkBot]], a '''user''' is someone that communicates with it by issuing [[shell|queries]].
+For [[Home|VikiLinkBot]], a '''user''' is someone that may communicate with it by issuing [[shell|queries]].
 
-When it can, VikiLinkBot tries to distinguish the various people that are talking to it, so that some of these people can be given '''specific privileges''' if needed. For instance, vlb may refuse to process some queries of a user that has not been granted some privilege. This is particularly relevant for queries that have non-negligible impacts or that are computationally intensive and should not be executed often.
+When it can, VikiLinkBot tries to distinguish the various people that are talking to it, so that some of these people can be given '''specific privileges''' if needed. For instance, vlb may refuse to process some queries from a user that has not been granted some privilege. This is particularly relevant for queries that have non-negligible impacts or that are computationally intensive and should not be executed often.
