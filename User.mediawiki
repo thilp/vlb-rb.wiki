@@ -1,3 +1,15 @@
-For [[Home|VikiLinkBot]], a '''user''' is someone that may communicate with it by issuing [[shell|queries]].
+For [[Home|VikiLinkBot]] (vlb), a '''user''' is someone that may communicate with it by issuing [[shell|queries]].
 
-When it can, VikiLinkBot tries to distinguish the various people that are talking to it, so that some of these people can be given '''specific privileges''' if needed. For instance, vlb may refuse to process some queries from a user that has not been granted some privilege. This is particularly relevant for queries that have non-negligible impacts or that are computationally intensive and should not be executed often.
+When it can, VikiLinkBot tries to distinguish the various people that are talking to it, so that some of these people can be given '''specific privileges''' if needed. For instance, VikiLinkBot may refuse to process some queries from a user that has not been granted some privilege. This is particularly relevant for queries that have non-negligible impacts or that are computationally intensive and should not be executed often.
+
+== Identity, trust and proofs ==
+
+The topic of '''access control''' is the one I have found to be the most challenging in the design of VikiLinkBot.
+
+For VikiLinkBot, access control can be summarized as: ''“Should I execute this query?”'' Let us imagine three possible queries:
+# To query '''Q1''', vlb is supposed to respond with a trivial, short line of text.
+# To query '''Q2''', vlb may respond with a text of arbitrary length and contents.
+# To query '''Q3''', vlb is supposed to respond by rebooting.
+
+In which situations should vlb refuse to execute these queries?
+# Obviously Q1 is quite harmless. Repeatedly sending it in order to flood a channel would only multiply the flood by 2.
