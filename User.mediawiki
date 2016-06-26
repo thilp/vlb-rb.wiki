@@ -12,4 +12,11 @@ For VikiLinkBot, access control can be summarized as: ''“Should I execute this
 # To query '''Q3''', vlb is supposed to respond by rebooting.
 
 In which situations should vlb refuse to execute these queries?
-# Obviously Q1 is quite harmless. Repeatedly sending it in order to flood a channel would only multiply the flood by 2.
+# Obviously Q1 is quite harmless. Repeatedly sending it in order to flood a channel would only multiply the flood by 2. Thus, vlb should probably always execute Q1 when asked to.
+# Q2, on the other hand, would be a nuisance should an IRC flooder be able to execute it. It would make sense that only trusted members of an IRC channel may run Q2. Note that, in this case, vlb makes itself no judgment on whether a user is a potential flooder; it simply delegates this judgment to the channel's operators.
+# Q3 is a critical command which can be used to disrupt the service offered by vlb. Since it is more about the bot operation (bugs, etc.) and the server that hosts it, one may choose to make it available to a few identified people only, for instance the bot's maintainer. In this case, vlb cannot delegate its trust anymore (since that knowledge is not shared): it must identify these people ''itself'' (e.g. by asking them to cryptographically sign a token).
+
+'''What does this thought experiment teach us?'''
+* vlb may legitimately refuse to execute a query based on the (lack of) '''identity''' of the user making the query.
+* We need a process to link '''user guarantee''' (“I will not flood,” “I am the maintainer of this bot”) to the identity (“channel operator,” “maintainer”) of the actual user (IRC nickname “leaq”).
+* There are cases where vlb can exploit the underlying communication platform (e.g. IRC) to establish this link (“user leaq is channel operator, thus she/he will not flood,” “user leaq is logged in from domain example.net, thus she/he is a maintainer”). In other cases, the user has to provide a '''proof''' of its identity (“user leaq has provided a cryptographically signed token, which I can verify with its already-recorded public key to ensure that she/he is an actual maintainer”).
