@@ -2,7 +2,7 @@ For [[Home|VikiLinkBot]] (vlb), a '''user''' is someone that may communicate wit
 
 When it can, VikiLinkBot tries to distinguish the various people that are talking to it, so that some of these people can be given '''specific privileges''' if needed. For instance, VikiLinkBot may refuse to process some queries from a user that has not been granted some privilege. This is particularly relevant for queries that have non-negligible impacts or that are computationally intensive and should not be executed often.
 
-== Identity, trust and proofs ==
+== Guarantee, Identity, Trust, and Proofs ==
 
 The topic of '''access control''' is the one I have found to be the most challenging in the design of VikiLinkBot.
 
@@ -11,7 +11,7 @@ For VikiLinkBot, access control can be summarized as: ''“Should I execute this
 # To query '''Q2''', vlb may respond with a text of arbitrary length and contents.
 # To query '''Q3''', vlb is supposed to respond by rebooting.
 
-In which situations should vlb refuse to execute these queries?
+'''In which situations should vlb refuse to execute these queries?'''
 # Obviously Q1 is quite harmless. Repeatedly sending it in order to flood a channel would only multiply the flood by 2. Thus, vlb should probably always execute Q1 when asked to.
 # Q2, on the other hand, would be a nuisance should an IRC flooder be able to execute it. It would make sense that only trusted members of an IRC channel may run Q2. Note that, in this case, vlb makes itself no judgment on whether a user is a potential flooder; it simply delegates this judgment to the channel's operators.
 # Q3 is a critical command which can be used to disrupt the service offered by vlb. Since it is more about the bot operation (bugs, etc.) and the server that hosts it, one may choose to make it available to a few identified people only, for instance the bot's maintainer. In this case, vlb cannot delegate its trust anymore (since that knowledge is not shared): it must identify these people ''itself'' (e.g. by asking them to cryptographically sign a token).
@@ -20,3 +20,9 @@ In which situations should vlb refuse to execute these queries?
 * vlb may legitimately refuse to execute a query based on the (lack of) '''identity''' of the user making the query.
 * We need a process to link '''user guarantee''' (“I will not flood,” “I am the maintainer of this bot”) to the identity (“channel operator,” “maintainer”) of the actual user (IRC nickname “leaq”).
 * There are cases where vlb can exploit the underlying communication platform (e.g. IRC) to establish this link (“user leaq is channel operator, thus she/he will not flood,” “user leaq is logged in from domain example.net, thus she/he is a maintainer”). In other cases, the user has to provide a '''proof''' of its identity (“user leaq has provided a cryptographically signed token, which I can verify with its already-recorded public key to ensure that she/he is an actual maintainer”).
+
+From there we can highlight 4 concepts that seem essential to a proper implementation of access control in VikiLinkBot:
+* '''Guarantee:''' What is required for a query to be actually executed. In other words: the reasonable assurance that executing the query will not degrade vlb's service nor the environment it runs in.
+* '''Identity:''' A way to discriminate a group of users from the rest, and to associate guarantees to this group. Thus identities bridge the gap between users and guarantees. Identities are centrally defined (enforcing [https://en.wikipedia.org/wiki/Mandatory_access_control Mandatory Access Control]), and can be inherited (i.e. if I have identity ''A'', then I also have identity ''B'').
+* '''Proof of identity:''' An information demonstrating that a user should be associated to a specific identity. Such proofs may have to be provided by the user, but in some cases VikiLinkBot should be able to do so itself, thus simplifying the user experience.
+* '''Trust:''' The fact that a user ''X'' with identities ''A'' and ''B'' can declare that the user ''Y'' should be seen as having identity ''A'' too, even if ''Y'' was not able to provide a proof of identity for ''A''. In other words, a ''delegation of identity''. These delegations should be temporary and revocable, and it should probably not be permitted that any user with any identity be able to grant that identity to any other user.
