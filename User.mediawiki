@@ -2,7 +2,7 @@ For [[Home|VikiLinkBot]] (vlb), a '''user''' is someone that may communicate wit
 
 When it can, VikiLinkBot tries to distinguish the various people that are talking to it, so that some of these people can be given '''specific privileges''' if needed. For instance, VikiLinkBot may refuse to process some queries from a user that has not been granted some privilege. This is particularly relevant for queries that have non-negligible impacts or that are computationally intensive and should not be executed often.
 
-== Guarantee, Identity, Trust, and Proofs ==
+== Guarantees, Identities, Proofs, and Trust ==
 
 The topic of '''access control''' is the one I have found to be the most challenging in the design of VikiLinkBot.
 
