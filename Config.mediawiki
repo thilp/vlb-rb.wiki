@@ -2,13 +2,11 @@
 # vlb needs some basic data to operate: IRC server and channels to which to connect, etc.
 # some higher-level services may need it: for instance, an authentication service would need to maintain data about how to recognize specific users; a logging service would need to record messages; etc.
 
+vlb uses [https://sqlite.org SQLite] for managing both these use cases of persistent storage.
+
 == Database schemas ==
 
 See [[Database schemas]] for details about the schemas used by VikiLinkBot.
-
-== Choosing SQLite ==
-
-vlb uses [https://sqlite.org SQLite] for managing both these use cases of persistent storage.
 
 === Comparison of SQLite with text-based storage ===
 
