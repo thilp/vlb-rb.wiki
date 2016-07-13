@@ -1,0 +1,23 @@
+'''Persistent storage''', i.e. data that does ''not'' disappear when [[Home|VikiLinkBot (vlb)]] shuts down, is necessary in two cases:
+# vlb needs some basic data to operate: IRC server and channels to which to connect, etc.
+# some higher-level services may need it: for instance, an authentication service would need to maintain data about how to recognize specific users; a logging service would need to record messages; etc.
+
+== Database schemas ==
+
+See [[Database schemas]] for details about the schemas used by VikiLinkBot.
+
+== Choosing SQLite ==
+
+vlb uses [https://sqlite.org SQLite] for managing both these use cases of persistent storage.
+
+=== Comparison of SQLite with text-based storage ===
+
+By “text-based storage” we mean a way to store data in a JSON or YAML text file.
+
+* Advantages of '''text files''':
+** Text files can be edited “by hand”, whereas SQLite databases must be accessed through the SQLite API (or the sqlite3 client).
+* Advantages of '''SQLite''':
+** SQLite-backed data can be searched and combined using SQL.
+** SQLite files are less susceptible to corruption ([https://en.wikipedia.org/wiki/ACID ACID]).
+** No encoding hassle.
+** More reliable dependency than Random J. Hacker's YAML library.
