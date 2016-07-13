@@ -3,9 +3,11 @@ VikiLinkBot (often abbreviated to “vlb”) is a bot, i.e. a program that provi
 * '''Interactively''', i.e. it can answer specific [[shell|queries]] from [[user|users]].
 * '''Spontaneously''', i.e. it can provide new data as soon at it is available.
 
-vlb's output format is [[YFI|regular and specified]].
+Other things of note:
+* vlb's output format is [[YFI|regular and specified]].
+* vlb uses [https://sqlite.org SQLite] for its [[persistent configuration]]
 
-'''Warning:''' This documentation only covers '''version 3''' and later.
+'''Warning:''' This documentation only covers the upcoming '''version 3'''.
 
 == Helping ==
 
