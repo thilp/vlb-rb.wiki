@@ -8,7 +8,7 @@ vlb uses [https://sqlite.org SQLite] for managing both these use cases of persis
 
 See [[Database schemas]] for details about the schemas used by VikiLinkBot.
 
-=== Comparison of SQLite with text-based storage ===
+== Comparison of SQLite with text-based storage ==
 
 By “text-based storage” we mean a way to store data in a JSON or YAML text file.
 
