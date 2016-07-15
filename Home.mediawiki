@@ -5,7 +5,8 @@ VikiLinkBot (often abbreviated to “vlb”) is a bot, i.e. a program that provi
 
 Other things of note:
 * vlb's output format is [[YFI|regular and specified]].
-* vlb uses [https://sqlite.org SQLite] for its [[Config|persistent configuration]].
+* vlb uses [https://sqlite.org SQLite] for its [[Persistence|persistent storage]].
+* vlb uses [http://yaml.org YAML] for its [[Config|configuration file]].
 
 '''Warning:''' This documentation only covers the upcoming '''version 3'''.
 
