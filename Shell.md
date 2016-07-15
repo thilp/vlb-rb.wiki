@@ -20,6 +20,24 @@ The shell is _not_ responsible for _running_ the [commands](Command): that is th
 
 The architecture of vlb's shell is inspired by the [TermKit](https://acko.net/blog/on-termkit) experience, while on a much smaller scale.
 
+## Features
+
+Here is a list of all vsh features. Command-specific features are detailed on the corresponding command's page.
+
+### Command execution
+
+In any case, vsh expects the user to provide a string of UTF-8 characters that begins with the name of a command followed by a space.
+
+If the provided name does not correspond to any command known to vsh, the appropriate error is immediately returned and no further processing takes place.
+
+Let's assume that the provided name does in fact correspond to a command. First, if that command defines a custom grammar, that grammar is used to parse the remaining text; otherwise vsh's default grammar is used. Whatever extracted tokens are matched with the command's signature and wrapped in the appropriate objects. If the signature does not match the extracted tokens, then an explicit error is raised (the first line of the command's documentation is included in the error message). Otherwise, vsh asks vlb's core to execute the command for that specific user and with the provided argument objects. 
+
+Whatever happens in the core, vsh will get back a structured object defining whether the command ran properly and any related data (such as the command's output or an error message). If the command was the only one in the user query, then the shell translates that answer into [YFI](YFI) and returns it to the user. Otherwise, it carries on with the next query unit, possibly passing it on the command's return value (if both units are linked with a pipe for instance).
+
+### Logical control structures
+
+### Pipes
+
 ## Main differences with bash/zsh
 
 Being a “multimedia shell” (and mostly an IRC shell), many features found in [bash](https://en.wikipedia.org/wiki/Bash_(Unix_shell))/[zsh](https://en.wikipedia.org/wiki/Z_shell) are absent from vsh — as well as many quirks caused by the dependency over Unixes:
