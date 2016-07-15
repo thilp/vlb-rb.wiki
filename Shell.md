@@ -8,7 +8,7 @@ In order to allow for rich interactions with its users, [VikiLinkBot (vlb)](Home
   * Commands expect and provide data that is typed ([MIME's Content-Type](https://en.wikipedia.org/wiki/MIME#Content-Type)).
   * Easily reference to previous commands (e.g. “it”).
 
-VikiLinkBot's shell is called vsh for brevity. Its architecture is inspired by the [TermKit](https://acko.net/blog/on-termkit) experience and the [PowerShell](https://en.wikipedia.org/wiki/Windows_PowerShell) architecture, while on a much smaller scale.
+VikiLinkBot's shell is called **vsh** for brevity. Its architecture is inspired by the [TermKit](https://acko.net/blog/on-termkit) experience and the [PowerShell](https://en.wikipedia.org/wiki/Windows_PowerShell) architecture, while on a much smaller scale.
 
 ## Responsibilities
 
