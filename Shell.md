@@ -32,9 +32,41 @@ Let's assume that the provided name does in fact correspond to a command. First,
 
 Whatever happens in the core, vsh will get back a structured object defining whether the command ran properly and any related data (such as the command's output or an error message). If the command was the only one in the user query, then the shell translates that answer into [YFI](YFI) and returns it to the user. Otherwise, it carries on with the next query unit, possibly passing it on the command's return value (if both units are linked with a pipe for instance).
 
-### Logical control structures
+### Pipeline
 
-### Pipes
+Basic vsh queries look like:
+
+```
+CommandName arguments...
+```
+
+For instance, to retrieve the number of pending jobs in the MediaWiki's job queue of the French Vikidia:
+
+```
+Get-MWAPIData statistics/jobs @fr
+→ 49
+```
+
+Commands may also return lists or other complex structures:
+
+```
+Get-MWAPIData statistics/{articles,jobs} @{fr,it}
+→ fr: { articles: 23019, jobs: 49 }
+it: { articles: 3734, jobs: 751 }
+```
+
+(The two lines above are a [YFI](YFI)-formatted _object_ with two _keys_, `fr` and `it`, which value is in turn an object.)
+
+One might want to produce a more readable, spreadsheet-like output, using the _Format-Table_ formatter:
+
+```
+Get-MWAPIData statistics/{articles,jobs} @{fr,it} | Format-Table
+→   <articles>  <jobs>
+fr:      23019      49
+it:       3734     751
+```
+
+Notice how the call to `Format-Table` (which is a command too) is joined to `Get-MWAPIData` by the `|` symbol.
 
 ## Main differences with bash/zsh
 
