@@ -43,3 +43,4 @@ Being a “multimedia shell” (and mostly an IRC shell), many features found in
 * There is no [curses](https://en.wikipedia.org/wiki/Curses_(programming_library))-equivalent in vsh (e.g. the history must be browsed textually).
 * There is no pretty autocompletion _à la zsh_ in vsh (and no autocompletion at all actually, because the bash's one would be a waste of IRC lines).
 * [DSLs](https://en.wikipedia.org/wiki/Domain-specific_language) are possible in vsh because queries are parsed according to the grammar provided by the referenced [commands](Command). E.g. no need to quote regexps.
+* There is no concept of _redirection_ (except through pipes) in vsh.
