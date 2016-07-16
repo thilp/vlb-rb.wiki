@@ -30,4 +30,10 @@ fr:      23019      49
 it:       3734     751
 ```
 
-Notice how the call to `Format-Table` (which is a command too) is joined to `Get-MWAPIData` by the `|` symbol.
+Notice how the call to `Format-Table` (which is a command too) is joined to `Get-MWAPIData` by the `|` symbol. The YFI-formatted output could also have been produced explicitly with:
+
+```
+Get-MWAPIData statistics/{articles,jobs} @fr @it | Format-YFI
+→ fr: { articles: 23019, jobs: 49 }
+it: { articles: 3734, jobs: 751 }
+```
