@@ -37,3 +37,5 @@ Get-MWAPIData statistics/{articles,jobs} @fr @it | Format-YFI
 → fr: { articles: 23019, jobs: 49 }
 it: { articles: 3734, jobs: 751 }
 ```
+
+But calling `Format-YFI` is unnecessary since that is the default formatter called by vsh when no other formatter is mentioned.
