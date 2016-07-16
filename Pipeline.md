@@ -4,20 +4,20 @@ The concept of pipelines in vsh comes from Unix shells such as [bash](https://ww
 
 A basic vsh query looks like:
 
-```
+```powershell
 CommandName arguments...
 ```
 
 For instance, to retrieve the number of pending jobs in the [MediaWiki's job queue](https://www.mediawiki.org/wiki/Manual:Job_queue) of the French Vikidia:
 
-```
+```powershell
 Get-MWAPIData statistics/jobs @fr
-→ 49
+→ jobs: 49
 ```
 
 Commands may also return lists or other complex structures:
 
-```
+```powershell
 Get-MWAPIData statistics/{articles,jobs} @fr @it
 → fr: { articles: 23019, jobs: 49 }
 → it: { articles: 3734, jobs: 751 }
@@ -27,8 +27,8 @@ Get-MWAPIData statistics/{articles,jobs} @fr @it
 
 One might want to produce a more readable, spreadsheet-like output, using the _Format-Table_ formatter:
 
-```
-Get-MWAPIData statistics/{articles,jobs} @{fr,it} | Format-Table
+```powershell
+Get-MWAPIData statistics/{articles,jobs} @fr @it | Format-Table
 →     <articles>  <jobs>
 → fr:      23019      49
 → it:       3734     751
@@ -36,10 +36,35 @@ Get-MWAPIData statistics/{articles,jobs} @{fr,it} | Format-Table
 
 Notice how the call to `Format-Table` (which is a command too) is joined to `Get-MWAPIData` by the `|` symbol. The YFI-formatted output could also have been produced explicitly with:
 
-```
+```powershell
 Get-MWAPIData statistics/{articles,jobs} @fr @it | Format-YFI
 → fr: { articles: 23019, jobs: 49 }
 → it: { articles: 3734, jobs: 751 }
 ```
 
-But calling `Format-YFI` is unnecessary since that is the default formatter called by vsh when no other formatter is mentioned.
+(But calling `Format-YFI` is unnecessary since that is the default formatter called by vsh when no other formatter is mentioned.)
+
+It seems clear that, since `Format-Table` **expects** that it will be provided with input data, that command should never be the first one of a pipeline:
+
+```powershell
+Format-Table
+↯ error: Format-Table expects input, none provided
+```
+
+So pipelines highlight the fact that there are **two kinds of commands**:
+* **producers** that _produce_ data (like `Get-MWAPIData`, and other `Get-` commands);
+* **consumers** that _transform_ data (like `Format-Table` and `Format-YFI`).
+
+There are other interesting consumer commands for working with pipes:
+
+```powershell
+Get-MWAPIData statistics @fr @it | Select @it admins
+→ it: { admins: 11 }
+```
+
+```powershell
+Get-MWAPIData statistics @fr @it | Where admins >= 20 | Select jobs
+→ fr: { jobs: 49 }
+```
+
+These SQL/LINQ/PowerShell-like features allow easy and powerful data manipulations in vsh.
