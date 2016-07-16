@@ -34,39 +34,7 @@ Whatever happens in the core, vsh will get back a structured object defining whe
 
 ### Pipeline
 
-Basic vsh queries look like:
-
-```
-CommandName arguments...
-```
-
-For instance, to retrieve the number of pending jobs in the MediaWiki's job queue of the French Vikidia:
-
-```
-Get-MWAPIData statistics/jobs @fr
-→ 49
-```
-
-Commands may also return lists or other complex structures:
-
-```
-Get-MWAPIData statistics/{articles,jobs} @fr @it
-→ fr: { articles: 23019, jobs: 49 }
-it: { articles: 3734, jobs: 751 }
-```
-
-(The two lines above are a [YFI](YFI)-formatted _object_ with two _keys_, `fr` and `it`, which _value_ is in turn an object.)
-
-One might want to produce a more readable, spreadsheet-like output, using the _Format-Table_ formatter:
-
-```
-Get-MWAPIData statistics/{articles,jobs} @{fr,it} | Format-Table
-→   <articles>  <jobs>
-fr:      23019      49
-it:       3734     751
-```
-
-Notice how the call to `Format-Table` (which is a command too) is joined to `Get-MWAPIData` by the `|` symbol.
+See the [Pipeline](Pipeline) page.
 
 ## Main differences with bash/zsh
 
