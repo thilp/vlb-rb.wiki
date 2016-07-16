@@ -1,4 +1,8 @@
-Basic [vsh queries](Shell) look like:
+The pipeline is a way to make a [vsh query](Shell) in which **the input of a command comes from the output of another command**. The term _pipeline_ refers to that way of “branching” the input and output “pipes” of the commands so that data can “flow” from one to the other.
+
+The concept of pipelines in vsh comes from Unix shells such as [bash](https://www.gnu.org/software/bash/manual/html_node/Pipelines.html) and [zsh](http://zsh.sourceforge.net/Doc/Release/Shell-Grammar.html#Simple-Commands-_0026-Pipelines), and even more so from [PowerShell](https://msdn.microsoft.com/en-us/powershell/scripting/getting-started/fundamental/understanding-the-windows-powershell-pipeline) since vsh's pipelines, like PowerShell's, transmit objects instead of raw bytes.
+
+A basic vsh query looks like:
 
 ```
 CommandName arguments...
