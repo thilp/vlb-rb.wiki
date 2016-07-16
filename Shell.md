@@ -50,12 +50,12 @@ Get-MWAPIData statistics/jobs @fr
 Commands may also return lists or other complex structures:
 
 ```
-Get-MWAPIData statistics/{articles,jobs} @{fr,it}
+Get-MWAPIData statistics/{articles,jobs} @fr @it
 → fr: { articles: 23019, jobs: 49 }
 it: { articles: 3734, jobs: 751 }
 ```
 
-(The two lines above are a [YFI](YFI)-formatted _object_ with two _keys_, `fr` and `it`, which value is in turn an object.)
+(The two lines above are a [YFI](YFI)-formatted _object_ with two _keys_, `fr` and `it`, which _value_ is in turn an object.)
 
 One might want to produce a more readable, spreadsheet-like output, using the _Format-Table_ formatter:
 
