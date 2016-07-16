@@ -16,7 +16,7 @@ Commands may also return lists or other complex structures:
 ```
 Get-MWAPIData statistics/{articles,jobs} @fr @it
 → fr: { articles: 23019, jobs: 49 }
-it: { articles: 3734, jobs: 751 }
+→ it: { articles: 3734, jobs: 751 }
 ```
 
 (The two lines above are a [YFI](YFI)-formatted _object_ with two _keys_, `fr` and `it`, which _value_ is in turn an object.)
@@ -25,9 +25,9 @@ One might want to produce a more readable, spreadsheet-like output, using the _F
 
 ```
 Get-MWAPIData statistics/{articles,jobs} @{fr,it} | Format-Table
-→   <articles>  <jobs>
-fr:      23019      49
-it:       3734     751
+→     <articles>  <jobs>
+→ fr:      23019      49
+→ it:       3734     751
 ```
 
 Notice how the call to `Format-Table` (which is a command too) is joined to `Get-MWAPIData` by the `|` symbol. The YFI-formatted output could also have been produced explicitly with:
@@ -35,7 +35,7 @@ Notice how the call to `Format-Table` (which is a command too) is joined to `Get
 ```
 Get-MWAPIData statistics/{articles,jobs} @fr @it | Format-YFI
 → fr: { articles: 23019, jobs: 49 }
-it: { articles: 3734, jobs: 751 }
+→ it: { articles: 3734, jobs: 751 }
 ```
 
 But calling `Format-YFI` is unnecessary since that is the default formatter called by vsh when no other formatter is mentioned.
