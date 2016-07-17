@@ -5,7 +5,7 @@ In order to allow for rich interactions with its users, [VikiLinkBot (vlb)](Home
   * Combinable commands (e.g. logic, pipes).
   * Commands come with their own, easily discoverable documentation.
 * **A modern shell interface:**
-  * Commands expect and provide data that is typed ([MIME's Content-Type](https://en.wikipedia.org/wiki/MIME#Content-Type)).
+  * Commands expect and provide data that is typed (e.g. [MIME's Content-Type](https://en.wikipedia.org/wiki/MIME#Content-Type)).
   * Easily reference to previous commands (e.g. “it”).
 
 VikiLinkBot's shell is called **vsh** for brevity. Its architecture is inspired by the [TermKit](https://acko.net/blog/on-termkit) experience and the [PowerShell](https://en.wikipedia.org/wiki/Windows_PowerShell) architecture, while on a much smaller scale.
