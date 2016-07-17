@@ -58,12 +58,12 @@ So pipelines highlight the fact that there are **two kinds of commands**:
 There are other interesting consumer commands for working with pipes:
 
 ```powershell
-Get-MWAPIData statistics @fr @it | Select @it admins
+Get-MWAPIData statistics @fr @it | Select-Object @it admins
 → it: { admins: 11 }
 ```
 
 ```powershell
-Get-MWAPIData statistics @fr @it | Where admins >= 20 | Select jobs
+Get-MWAPIData statistics @fr @it | Where-Object admins >= 20 | Select-Object jobs
 → fr: { jobs: 49 }
 ```
 
